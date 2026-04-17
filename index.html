@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Estudos de Matemática</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📘 Estudo de Matemática</h1>
+</header>
+
+<nav>
+  <button onclick="mostrar('home')">Início</button>
+  <button onclick="mostrar('fundamental')">Fundamental II</button>
+  <button onclick="mostrar('medio')">Ensino Médio</button>
+</nav>
+
+<main>
+
+  <section id="home" class="ativo">
+    <h2>Bem-vindo!</h2>
+    <p>Escolha uma categoria acima para começar a estudar matemática.</p>
+  </section>
+
+  <section id="fundamental">
+    <h2>Fundamental II</h2>
+
+    <div class="card">
+      <h3>📌 Frações</h3>
+      <p>Fração representa partes de um todo.</p>
+      <p>Exemplo: 1/2 + 1/2 = 1</p>
+    </div>
+
+    <div class="card">
+      <h3>📌 Regra de 3</h3>
+      <p>Usada para resolver proporções.</p>
+      <p>Exemplo: Se 2 maçãs custam 4 reais, 4 maçãs custam 8 reais.</p>
+    </div>
+
+    <div class="card">
+      <h3>📌 Porcentagem</h3>
+      <p>Representa uma parte de 100.</p>
+      <p>Exemplo: 50% = metade</p>
+    </div>
+
+  </section>
+
+  <section id="medio">
+    <h2>Ensino Médio</h2>
+
+    <div class="card">
+      <h3>📌 Equação do 2º grau</h3>
+      <p>Forma: ax² + bx + c = 0</p>
+      <p>Fórmula de Bhaskara:</p>
+      <p>x = (-b ± √(b² - 4ac)) / 2a</p>
+    </div>
+
+    <div class="card">
+      <h3>📌 Funções</h3>
+      <p>Relaciona valores de x e y.</p>
+      <p>Exemplo: f(x) = x²</p>
+    </div>
+
+    <div class="card">
+      <h3>📌 Trigonometria</h3>
+      <p>Estuda seno, cosseno e tangente.</p>
+      <p>Exemplo: sen(30°) = 0,5</p>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>body {
+  font-family: Arial;
+  margin: 0;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  background: #1e293b;
+  padding: 15px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background: #334155;
+}
+
+nav button {
+  margin: 10px;
+  padding: 10px;
+  border: none;
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+nav button:hover {
+  background: #16a34a;
+}
+
+main {
+  padding: 20px;
+}
+
+section {
+  display: none;
+}
+
+section.ativo {
+  display: block;
+}
+
+.card {
+  background: #1e293b;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+}function mostrar(secao) {
+  const secoes = document.querySelectorAll("section");
+  
+  secoes.forEach(s => {
+    s.classList.remove("ativo");
+  });
+
+  document.getElementById(secao).classList.add("ativo");
+}
